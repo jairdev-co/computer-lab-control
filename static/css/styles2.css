@@ -1,0 +1,130 @@
+/* Navigation bar */
+.header {
+    background-color: #1b42a4;
+    color: white;
+    padding: 10px;
+}
+
+.header a {
+    color: white;
+    text-decoration: none;
+    margin-left: 15px;
+}
+
+.header a:hover {
+    text-decoration: underline;
+}
+
+/* Row action buttons */
+.row-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.row-actions form {
+    margin: 0;
+}
+
+/* Keep buttons side by side on desktop */
+@media (min-width: 992px) {
+    .row-actions {
+        flex-wrap: nowrap;
+    }
+}
+
+/* Wrap long emails */
+.cell-email {
+    overflow-wrap: anywhere;
+}
+
+/* Phones and tablets: rows as cards */
+@media (max-width: 991.98px) {
+    .table-cards thead {
+        display: none;
+    }
+
+    .table-cards tr {
+        display: block;
+        margin-bottom: 15px;
+        border: 1px solid #dee2e6;
+    }
+
+    /* Label on the left, value on the right */
+    .table-cards td {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 6px 12px;
+        border: none;
+        border-bottom: 1px solid #eee;
+        text-align: right;
+        overflow-wrap: anywhere;
+    }
+
+    .table-cards td::before {
+        content: attr(data-label);
+        flex: none;
+        font-weight: bold;
+        text-align: left;
+    }
+}
+
+/* Small laptops: tighter cells */
+@media (min-width: 992px) and (max-width: 1399.98px) {
+    .table-cards th,
+    .table-cards td {
+        padding: 6px;
+        font-size: 14px;
+    }
+}
+
+/* Reports subtitle */
+.report-title {
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+/* Pagination in the university blue of the navigation bar */
+.pagination-lab {
+    flex-wrap: wrap;
+    margin: 10px 0 20px;
+}
+
+.pagination-lab .page-link {
+    color: #1b42a4;
+    border-color: #c5cfe8;
+    font-size: 16px;
+    padding: 8px 16px;
+}
+
+.pagination-lab a.page-link:hover,
+.pagination-lab a.page-link:focus {
+    color: #fff;
+    background-color: #1b42a4;
+    border-color: #1b42a4;
+}
+
+.pagination-lab .page-item.active .page-link {
+    color: #fff;
+    background-color: #1b42a4;
+    border-color: #1b42a4;
+}
+
+.pagination-lab .page-item.disabled .page-link {
+    color: #9aa3b5;
+    background-color: #f5f6f8;
+}
+
+/* Phones: the buttons share the width */
+@media (max-width: 575.98px) {
+    .pagination-lab .page-item {
+        flex: 1 1 auto;
+        text-align: center;
+    }
+
+    .pagination-lab .page-link {
+        padding: 8px 10px;
+    }
+}
