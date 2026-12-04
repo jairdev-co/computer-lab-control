@@ -26,6 +26,11 @@
     margin: 0;
 }
 
+/* Same width for Editar and Eliminar */
+.row-actions .btn {
+    min-width: 104px;
+}
+
 /* Keep buttons side by side on desktop */
 @media (min-width: 992px) {
     .row-actions {
@@ -95,8 +100,14 @@
 .pagination-lab .page-link {
     color: #1b42a4;
     border-color: #c5cfe8;
-    font-size: 16px;
-    padding: 8px 16px;
+    /* Standard button size (variables in styles.css) */
+    min-height: var(--btn-height);
+    padding: 0 var(--btn-padding-x);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--btn-font-size);
+    line-height: 1.2;
 }
 
 .pagination-lab a.page-link:hover,
@@ -125,6 +136,6 @@
     }
 
     .pagination-lab .page-link {
-        padding: 8px 10px;
+        padding: 0 10px;
     }
 }

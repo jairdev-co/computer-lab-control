@@ -29,11 +29,24 @@ label {
     font-size: 17px;
 }
 
-/* Standard button size */
+/* One button size for the whole app */
+:root {
+    --btn-height: 42px;
+    --btn-padding-x: 18px;
+    --btn-font-size: 15px;
+}
+
 .btn {
-    font-size: 17px;
+    min-height: var(--btn-height);
+    padding: 0 var(--btn-padding-x);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--btn-font-size);
+    font-weight: 500;
+    line-height: 1.2;
+    border-radius: 4px;
     text-transform: none;
-    min-width: 96px;
 }
 
 .form-control {
@@ -112,11 +125,6 @@ a {
 }
 
 table {
-    font-size: 15px;
-}
-
-/* Row buttons match the table font size */
-table .btn {
     font-size: 15px;
 }
 
