@@ -434,7 +434,7 @@ def register():
             cursor.execute('SELECT * FROM users WHERE username = %s', (input_username,))
             if cursor.fetchone():
                 return render_template("register.html", message=5)
-            hash_password = generate_password_hash(input_password, method='pbkdf2:sha256', salt_length=8)
+            hash_password = generate_password_hash(input_password)
             cursor.execute(
                 'INSERT INTO users (username, hashed_password) VALUES (%s, %s)',
                 (input_username, hash_password)
@@ -480,7 +480,7 @@ def restore(id):
         elif len(new_password) < 8:
             return render_template("restore.html", message=6, id=id, username=username)
 
-        hash_password = generate_password_hash(new_password, method='pbkdf2:sha256', salt_length=8)
+        hash_password = generate_password_hash(new_password)
         with get_db_cursor() as cursor:
             cursor.execute("UPDATE users SET hashed_password = %s WHERE id = %s", (hash_password, id))
 
